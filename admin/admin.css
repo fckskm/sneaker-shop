@@ -1,0 +1,278 @@
+/* админка — утилитарный стиль поверх основной темы fckskm.
+   не журнал, не лук — рабочая панель */
+
+body.admin {
+    background: #111;
+    color: #ddd;
+    font-family: 'Inter', sans-serif;
+}
+body.admin::before { display: none; } /* убираем зернистость */
+
+.adm-top {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 14px 28px;
+    background: #0a0a0a;
+    border-bottom: 1px solid #1c1c1c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.adm-brand {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #fff;
+}
+.adm-brand span {
+    color: #e7ff2a;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.adm-nav {
+    display: flex;
+    gap: 22px;
+}
+.adm-nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+}
+.adm-nav a:hover { color: #e7ff2a; border-bottom-color: #e7ff2a; }
+.adm-me {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #888;
+}
+.adm-me a { color: #e7ff2a; }
+
+.adm-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+}
+
+.adm-wrap h1 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 44px;
+    margin: 0 0 8px;
+    letter-spacing: 1px;
+}
+.adm-wrap h2 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 24px;
+    margin: 30px 0 14px;
+    letter-spacing: 1px;
+}
+.adm-wrap .sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 28px;
+}
+
+/* плитки на дашборде */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 24px 0 40px;
+}
+.stat-card {
+    background: #1a1a1a;
+    border: 1px solid #232323;
+    padding: 22px;
+}
+.stat-card .lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+}
+.stat-card .v {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 44px;
+    color: #e7ff2a;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+.stat-card .sub {
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+/* таблицы */
+.adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #161616;
+}
+.adm-table th, .adm-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #232323;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle;
+}
+.adm-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    background: #1c1c1c;
+    font-weight: 400;
+}
+.adm-table tr:hover td { background: #1e1e1e; }
+.adm-table td a { color: #e7ff2a; }
+.adm-table td .id {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #888;
+}
+.adm-table .thumb-mini {
+    width: 44px; height: 44px; background: #2a2a2a; object-fit: cover;
+}
+
+/* tools row */
+.tools {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+}
+.tools .filter {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #161616;
+    border: 1px solid #232323;
+    padding: 6px 10px;
+}
+.tools .filter label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+}
+.tools .filter select,
+.tools .filter input {
+    background: transparent;
+    border: 0;
+    color: #ddd;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+/* кнопки админки — пожиже основных */
+.adm-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #e7ff2a;
+    color: #0b0b0b;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.adm-btn:hover { background: #fff; }
+.adm-btn.ghost {
+    background: transparent;
+    color: #e7ff2a;
+    border: 1px solid #e7ff2a;
+}
+.adm-btn.ghost:hover { background: #e7ff2a; color: #0b0b0b; }
+.adm-btn.danger {
+    background: transparent;
+    color: #ff8a8a;
+    border: 1px solid #5a2020;
+}
+.adm-btn.danger:hover { background: #5a2020; color: #fff; }
+
+/* форма-сетка */
+.adm-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+    background: #161616;
+    border: 1px solid #232323;
+    padding: 28px;
+}
+.adm-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+}
+.adm-form label.wide { grid-column: 1 / -1; }
+.adm-form input,
+.adm-form textarea,
+.adm-form select {
+    background: #0e0e0e;
+    border: 1px solid #2a2a2a;
+    color: #f0f0f0;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+.adm-form input:focus, .adm-form textarea:focus, .adm-form select:focus {
+    outline: none; border-color: #e7ff2a;
+}
+.adm-form .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-top: 6px;
+}
+
+/* блок размеров в редакторе товара */
+.sizes-box {
+    margin-top: 20px;
+    background: #161616;
+    border: 1px solid #232323;
+    padding: 22px;
+}
+.sizes-box h2 { margin-top: 0; }
+.sizes-box table { width: 100%; }
+.sizes-box td { padding: 8px 6px; border-bottom: 1px solid #1f1f1f; }
+.sizes-box input {
+    background: #0e0e0e;
+    border: 1px solid #2a2a2a;
+    color: #f0f0f0;
+    padding: 6px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    width: 100%;
+}
+
+@media (max-width: 800px) {
+    .adm-top { grid-template-columns: 1fr; gap: 10px; }
+    .adm-nav { flex-wrap: wrap; gap: 14px; }
+    .adm-wrap { padding: 24px 16px 60px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .adm-form { grid-template-columns: 1fr; padding: 18px; }
+}
